@@ -12,6 +12,8 @@ The goal is the entire spec implemented on a single **integration branch**, with
 
 The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
 
+Start every subagent with a fresh context window.
+
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
 **Implementer subagents** should be run in the background where possible. Prefer fewer, fuller lanes over many small ones: parallelism only pays when lanes are truly independent.
@@ -34,7 +36,7 @@ Plan lanes from the frontier and the ticket sizes (`P` ≈ 30k, `M` ≈ 60k, `G`
 
 3. Create the integration branch. If the issue tracker closes work through PRs, or the user asks for one, a draft PR may be opened after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
 
-4. Plan the lanes (above), then start one **implementer subagent** per lane, each in its own worktree on its own branch. Each implementer subagent:
+4. Plan the lanes (above), then start one fresh **implementer subagent** per lane, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
    - goes through its tickets in order. For **each** ticket it calls the Skill tool with `tdd` to build it, runs the new tests plus the related test files, commits, then records the ticket and runs the check as `implement` steps 7 and 8 describe. It does not run `code-review` or the context gate: the lane size is the budget;
    - waits for tests in the foreground, never with short-timeout `Monitor` calls used as a sleep;
@@ -45,7 +47,7 @@ Plan lanes from the frontier and the ticket sizes (`P` ≈ 30k, `M` ≈ 60k, `G`
 
 6. If this changes the **frontier** of available tickets, plan and start more lanes. This allows for maximum concurrency.
 
-7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch, from the orchestrator and never inside an implementer's context. Fix all issues raised by the code review in a single **implementer subagent**.
+7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch, from the orchestrator and never inside an implementer's context. Fix all issues raised by the code review in a single fresh **implementer subagent**.
 
 8. Call the Skill tool with `finish-spec`. It runs the structural checks, the full suite once, the visual checks and opens the PR (or reports how the tracker closes the work). If a roadmap stage exists for this spec, `finish-spec` sets it to `done`.
 
