@@ -10,7 +10,7 @@ If the user passes ticket references, fetch each from the issue tracker and stat
 
 ## One ticket = one full cycle
 
-Every ticket gets the whole cycle below, as if it were its own run. Sharing the window is only about reusing what you already read: **never merge tickets into one pass, one commit or one record.**
+Every ticket gets the whole cycle below, as if it were its own run. Sharing the window is only about reusing what you already read: **never merge tickets into one pass or one code commit.** Each ticket still gets its own record entry, but the records may share one `docs` commit (step 7).
 
 1. **Gate.** Before starting each ticket, run `python <skill-dir>/scripts/context_gate.py`.
    - exit 0: go on.
@@ -21,8 +21,8 @@ Every ticket gets the whole cycle below, as if it were its own run. Sharing the 
 3. **Build.** Call the Skill tool with "tdd" where possible, at pre-agreed seams. Follow the project's `AGENTS.md` for test limits (for example, tests only at the declared seam, a small number per AC, each test tied to an AC). Anything visual is **not** a test: check it in the browser with Browser Harness and keep the capture path as evidence.
 4. **Run the right tests.** Run typechecking regularly and single test files regularly. At the end run only the new tests plus the test files for what you changed: the ones you created or edited, and those of the same module, route, template or helper. Never a `-k` filter built from domain words.
 5. **Review.** Call the Skill tool with "code-review" to review this ticket's work.
-6. **Commit** to the current branch.
-7. **Record.** Update the ticket in the issue tracker: set its `Status:` line to `done` (the repo convention; add a short note in parentheses if something is left out, e.g. `done (falta só a captura)`), tick the checkboxes that were delivered, and make sure the `## Registro` / `## Comments` section lists the commit and what was not done. If the ticket has an `Entrega:` line, add one proof line per AC there: `- AC-1.1 -> tests/test_x.py::test_name` or `- AC-1.2 -> visual: <capture path>`. Commit that update too (a small docs commit is fine). Never leave an implemented ticket as `ready-for-agent`.
+6. **Commit** to the current branch, one commit per ticket, as `<type>(<feature-slug>): <what changed> [ticket NN]`.
+7. **Record.** Update the ticket in the issue tracker: set its `Status:` line to `done` (the repo convention; add a short note in parentheses if something is left out, e.g. `done (falta só a captura)`), tick the checkboxes that were delivered, and make sure the `## Registro` / `## Comments` section lists the commit and what was not done. If the ticket has an `Entrega:` line, add one proof line per AC there: `- AC-1.1 -> tests/test_x.py::test_name` or `- AC-1.2 -> visual: <capture path>`. The record cites the ticket's code commit hash, so it cannot live inside that commit. Write each ticket's record entry as you finish it, but commit them together in a single `docs` commit at the end of the run (after any rebase, so the hashes are final). Never create one docs commit per ticket. Never leave an implemented ticket as `ready-for-agent`.
 8. **Check.** Run `python <skill-dir>/scripts/check_tickets.py <feature-dir> --ticket <NN>`. Fix what it reports and rerun.
 
 Then the next ticket, back to step 1.

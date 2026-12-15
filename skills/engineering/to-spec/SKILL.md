@@ -36,7 +36,7 @@ The solution to the problem, from the user's perspective.
 
 ## User Stories
 
-A LONG, numbered list of user stories, each with a stable id. Each user story should be in the format of:
+A numbered list of user stories, each with a stable id. Keep it focused: **at most about 15 stories**, one per distinct user goal. Do not split a goal into variants (list, filter, empty state); the variants are acceptance criteria. Each user story should be in the format of:
 
 US-1. As an <actor>, I want a <feature>, so that <benefit>
 
@@ -44,11 +44,11 @@ US-1. As an <actor>, I want a <feature>, so that <benefit>
 US-1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
 </user-story-example>
 
-This list of user stories should be extremely extensive and cover all aspects of the feature.
+The list should cover every distinct goal of the feature, no more.
 
 ## Acceptance Criteria
 
-One row per verifiable behaviour, grouped under the story it serves (`AC-<story>.<n>`). Each row says **how it will be proven**. Keep it to observable behaviour, not implementation. Cover the paths that are not the happy one: for each screen, route or action, give its error, empty, unauthorised and invalid-input behaviours their own rows, or leave them out on purpose and say so under Out of Scope.
+One row per verifiable behaviour, grouped under the story it serves (`AC-<story>.<n>`). Each row says **how it will be proven**. Keep it to observable behaviour, not implementation. Cover the paths that are not the happy one **by grouping**: one row per behaviour that carries real risk (authorisation, data loss, invalid input that could corrupt state). Generic error and empty states of a screen share a single row ("every list shows an empty state and a recoverable error"), instead of one row per screen. Say under Out of Scope what you leave out on purpose. Aim for roughly 2 to 4 ACs per story.
 
 | ID | Criterion | Proof |
 |----|-----------|-------|

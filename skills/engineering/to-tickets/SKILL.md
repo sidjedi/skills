@@ -35,11 +35,13 @@ Break the work into **tracer bullet** tickets.
 
 </vertical-slice-rules>
 
-Keep the slices small and vertical: **do not merge slices to save tickets**. Several small tickets are cheaper to review, and `/implement` can run many of them in one context window.
+Prefer **fewer, fuller slices**. Every ticket costs a fixed overhead (re-reading spec and code, a record, a check), so many tiny tickets burn tokens without adding safety. Aim for roughly **3 to 6 tickets per spec**, each one a real vertical behaviour a user could notice. Merge slices that touch the same files or the same flow, and fold trivial prefactors into the first slice that needs them. Trust the implementer to build a larger slice in one go; split only when a slice would clearly not fit one context window or has independent parts that can run in parallel.
 
-Give each ticket a **size** from a rough guess of the context it will take to build: `P` (about 30k tokens), `M` (about 60k), `G` (about 110k). A `G` is a smell: split it unless it cannot be split without leaving the slice non-vertical. Sizes feed the lane planning in `/implement-spec`.
+Give each ticket a **size** from a rough guess of the context it will take to build: `P` (about 30k tokens), `M` (about 60k), `G` (about 110k). `M` and `G` are the normal sizes; a spec made only of `P` tickets was cut too fine. Sizes feed the lane planning in `/implement-spec`.
 
-Give each ticket the stories and criteria it delivers (the `US-` and `AC-` ids from the spec). Every `AC-` in the spec must be delivered by exactly one ticket. If the spec has no ids, add them to the spec first (or tell the user to rerun `/to-spec`).
+Finish with an **integration ticket** (usually `M`) blocked by the others when any AC crosses layers or tickets (a status shown in one screen that is produced by another, an API code the UI depends on). It owns the cross-cutting ACs, runs the full suite inside its lane, and checks the pieces work together. Skip it when every AC is local to one ticket.
+
+Give each ticket the stories and criteria it delivers (the `US-` and `AC-` ids from the spec). Every `AC-` in the spec must be delivered by one ticket (the owner); an AC that crosses tickets is owned by the integration ticket. If the spec has no ids, add them to the spec first (or tell the user to rerun `/to-spec`).
 
 Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
 
@@ -57,7 +59,7 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 
 Ask the user:
 
-- Does the granularity feel right? (too coarse / too fine)
+- Does the granularity feel right? (the default is coarse: say if you want it finer)
 - Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
 - Should any tickets be merged or split further?
 
