@@ -12,9 +12,9 @@ The issue tracker should have been provided to you. If not, tell the user to run
 
 ## Steps
 
-1. **Locate** the spec folder (`.scratch/<feature>/` on a local tracker) and the fixed point (the commit where the integration branch left main). Ask only if you cannot tell.
+1. **Locate** the spec folder (`.scratch/<feature>/` on a local or hybrid tracker) and the fixed point (the commit where the integration branch left main). Ask only if you cannot tell.
 
-2. **Structural checks** (they exit 1 on a gap):
+2. **Structural checks** (they exit 1 on a gap). When the tracker keeps the spec and tickets only as issues (a GitHub-only tracker, no spec folder), skip both and say so in the PR Evidence:
    - `python <skill-dir>/scripts/check_spec.py <feature-dir>`: every AC has a proof and a ticket.
    - `python <skill-dir>/scripts/check_tickets.py <feature-dir> --stale-visual`: every `done` ticket cites a commit that exists, and every AC it delivers has a proof line. It also lists the visual ACs that need a fresh look.
 

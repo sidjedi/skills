@@ -62,6 +62,7 @@ ideia / feature  ---> /grill-with-docs ---> /to-spec ---> /to-tickets ---> imple
 
 - Spec: `.scratch/<feature>/spec.md` (tracker local ou híbrido). Tickets: `.scratch/<feature>/issues/NN-<slug>.md`.
 - Tracker híbrido (`setup-matt-pocock-skills/issue-tracker-hybrid.md`): ideia, triagem e aprovação são issues do GitHub; spec, tickets e provas ficam em `.scratch/` e vão no PR. Só o dono põe `ready-for-agent` na issue (pode disparar uma implementação automática); `to-spec` e `to-tickets` aplicam o marcador só na linha `Status:` local. `/implement #N` numa issue sem spec grava antes spec e ticket `01` em `.scratch/`.
+- Tracker só GitHub: o fluxo do Matt funciona (spec e tickets como issues), mas `check_spec.py` e `check_tickets.py` não têm arquivo para ler; as skills pulam as duas checagens e avisam, e o registro do ticket vira comentário na issue. Por isso o `setup-jedi` recomenda o híbrido ou o local.
 - Ticket: linhas `**Blocked by:**`, `**Entrega:**`, `**Tamanho:**`, `**Status:**` e um checkbox por AC (`- [ ] AC-1.1 …`).
 - Ao concluir um ticket: `Status: done`, checkboxes marcados e, em `## Registro`/`## Comments`, o commit e **uma linha de prova por AC**:
   `- AC-1.1 -> tests/test_x.py::test_name` ou `- AC-1.2 -> visual: <captura>`.
