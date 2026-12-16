@@ -42,6 +42,6 @@ Nothing is overwritten. What exists stays; what differs from the template is sho
 
 7. **Git.** If the folder is not a repo, `git init` and one initial commit, after showing what enters it. Create no remote and push nothing.
 
-8. **Skills docs.** Call the Skill tool with `setup-matt-pocock-skills`. It edits `AGENTS.md`; tell it which glossary file the repo uses, and have it list `docs/agents/testing.md` and `docs/agents/quality.md` in the `## Agent skills` block, the only pointer in `AGENTS.md`.
+8. **Skills docs.** Call the Skill tool with `setup-matt-pocock-skills`. It edits `AGENTS.md`; tell it which glossary file the repo uses, and have it list `docs/agents/testing.md` and `docs/agents/quality.md` in the `## Agent skills` block, the only pointer in `AGENTS.md`. The Jedi checks (`check_spec.py`, `check_tickets.py`, `finish-spec`) read specs and tickets under `.scratch/`, so tell it to recommend the hybrid tracker when the repo has (or will have) a GitHub remote, even with `.scratch/` still empty, and local markdown otherwise. Plain GitHub leaves those checks nothing to read: pick it only if the user insists, and say so.
 
 9. **Reply** with what was created, what already existed and was kept, and any step or optional tool the user declined.
