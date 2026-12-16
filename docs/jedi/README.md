@@ -64,7 +64,7 @@ ideia / feature  ---> /grill-with-docs ---> /to-spec ---> /to-tickets ---> imple
 - Ticket: linhas `**Blocked by:**`, `**Entrega:**`, `**Tamanho:**`, `**Status:**` e um checkbox por AC (`- [ ] AC-1.1 …`).
 - Ao concluir um ticket: `Status: done`, checkboxes marcados e, em `## Registro`/`## Comments`, o commit e **uma linha de prova por AC**:
   `- AC-1.1 -> tests/test_x.py::test_name` ou `- AC-1.2 -> visual: <captura>`.
-- Critério **visual** nunca vira teste: é verificado no navegador (skill `browser-harness`) e a captura é a evidência.
+- Critério **visual** nunca vira teste: é verificado visualmente, como o `AGENTS.md` do projeto manda (as capturas de um workflow do PR, quando o projeto tem; senão a skill `browser-harness`), e a captura é a evidência.
 - Quem manda no comportamento do projeto é o **`AGENTS.md` do projeto** (comando da suíte, limites de teste, regra visual, simplicidade). As skills ficam genéricas.
 
 ## 3. Quando duas skills parecem fazer a mesma coisa
