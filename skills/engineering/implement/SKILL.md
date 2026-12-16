@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Implement the work described by the user in the spec or tickets.
 
-If the user passes ticket references, fetch each from the issue tracker and state its title before starting it. If a reference is an issue with no spec or tickets and the tracker doc has a rule for that case, follow it before building (it may have you write the derived ACs as a spec and one ticket), so the record and the `finish-spec` checks have something to read. If a reference is ambiguous, ask. If the user passes several tickets (or "the next N ready tickets"), do them **in dependency order, one after another, in this same context window**.
+If the user passes ticket references, fetch each (and its spec, if any) from the issue tracker and state its title before starting it. If a reference is an issue with no spec or tickets and the tracker doc has a rule for that case, follow it before building (it may have you write the derived ACs as a spec and one ticket), so the record and the `finish-spec` checks have something to read. If a reference is ambiguous, ask. If the user passes several tickets (or "the next N ready tickets"), do them **in dependency order, one after another, in this same context window**.
 
 ## One ticket = one full cycle
 

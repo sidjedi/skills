@@ -32,7 +32,7 @@ The issue tracker should have been provided to you. If not, tell the user to run
 
 6. **If anything failed** (structural gap needing code, a failed visual check, a red suite): stop here. Report each item with its AC, and do not open a PR. The user decides.
 
-7. **If everything passed:** call the Skill tool with `pr` to write the body. Use the checks above as its **Evidence** (script output, suite result with counts, capture paths for visual ACs), not an invented before/after. Then open the PR the way the issue tracker closes work, marked as closing the spec and its tickets. If the tracker does not use PRs, report the branch instead.
+7. **If everything passed:** call the Skill tool with `pr` to write the body. Use the checks above as its **Evidence** (script output, suite result with counts, capture paths for visual ACs), not an invented before/after. Then open the PR the way the issue tracker closes work, marked as closing the spec and its tickets. If a PR for this branch is already open (a draft from `implement-spec`), rewrite its body instead, keeping its closing references. If the tracker does not use PRs, report the branch instead.
 
    With captures from a PR workflow and visual ACs to check: open the PR as a **draft**, wait for the workflow run on the last commit, download its captures and look at each visual AC. Cite the capture files in the Evidence and in the ticket's proof line (`AC-x.y -> visual: <file>`), then mark the PR ready for review. A capture that failed or does not show the AC: leave the PR as a draft, with the pending visual ACs listed in the Evidence.
 

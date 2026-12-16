@@ -12,7 +12,7 @@ The goal is the entire spec implemented on a single **integration branch**, with
 
 The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
 
-Start every subagent with a fresh context window.
+Delegate all hands-on work, including debugging, to subagents, each started with a fresh context window.
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
@@ -49,6 +49,6 @@ Plan lanes from the frontier and the ticket sizes (`P` ≈ 30k, `M` ≈ 60k, `G`
 
 7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch, from the orchestrator and never inside an implementer's context. Fix all issues raised by the code review in a single fresh **implementer subagent**.
 
-8. Call the Skill tool with `finish-spec`. It runs the structural checks, the full suite once, the visual checks and opens the PR (or reports how the tracker closes the work). If a roadmap stage exists for this spec, `finish-spec` sets it to `done`.
+8. Call the Skill tool with `finish-spec`. It runs the structural checks, the full suite once, the visual checks and opens the PR (or reports how the tracker closes the work). If the draft PR from step 3 exists, it rewrites that PR's body (keeping the closing references) instead of opening another. Then comment the code review's reports from step 7 on the PR. If a roadmap stage exists for this spec, `finish-spec` sets it to `done`.
 
 9. Clean up all **implementer subagent** worktrees.
