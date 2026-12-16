@@ -18,7 +18,7 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage - unless the tracker doc reserves that label for the owner's approval: then leave it to the owner and say so.
 
 4. Run `python <skill-dir>/scripts/check_spec.py <feature-dir> --spec-only` (the folder holding `spec.md`). It fails if an acceptance criterion has no Proof. Fix the spec and rerun until it exits 0. If the script is wrong for this spec, you may go on, but say why in `Further Notes`.
 

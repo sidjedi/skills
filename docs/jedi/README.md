@@ -60,7 +60,8 @@ ideia / feature  ---> /grill-with-docs ---> /to-spec ---> /to-tickets ---> imple
 
 ## 2. Convenções que as skills e os scripts esperam
 
-- Spec: `.scratch/<feature>/spec.md` (tracker local). Tickets: `.scratch/<feature>/issues/NN-<slug>.md`.
+- Spec: `.scratch/<feature>/spec.md` (tracker local ou híbrido). Tickets: `.scratch/<feature>/issues/NN-<slug>.md`.
+- Tracker híbrido (`setup-matt-pocock-skills/issue-tracker-hybrid.md`): ideia, triagem e aprovação são issues do GitHub; spec, tickets e provas ficam em `.scratch/` e vão no PR. Só o dono põe `ready-for-agent` na issue (pode disparar uma implementação automática); `to-spec` e `to-tickets` aplicam o marcador só na linha `Status:` local. `/implement #N` numa issue sem spec grava antes spec e ticket `01` em `.scratch/`.
 - Ticket: linhas `**Blocked by:**`, `**Entrega:**`, `**Tamanho:**`, `**Status:**` e um checkbox por AC (`- [ ] AC-1.1 …`).
 - Ao concluir um ticket: `Status: done`, checkboxes marcados e, em `## Registro`/`## Comments`, o commit e **uma linha de prova por AC**:
   `- AC-1.1 -> tests/test_x.py::test_name` ou `- AC-1.2 -> visual: <captura>`.
@@ -122,5 +123,5 @@ Atualizar o que já está instalado: `npx skills@latest update`. Skills novas: r
 Não instalar o plugin do Matt junto, para não duplicar as skills.
 
 
-Skills alteradas aqui: `to-spec`, `to-tickets`, `implement`, `implement-spec`, `code-review`. Novas: `to-roadmap`, `finish-spec`, `setup-jedi`.
+Skills alteradas aqui: `to-spec`, `to-tickets`, `implement`, `implement-spec`, `code-review`, `setup-matt-pocock-skills` (modelo do tracker híbrido). Novas: `to-roadmap`, `finish-spec`, `setup-jedi`.
 Ao resolver conflito, preserve as nossas adições e aceite as melhorias dele.
