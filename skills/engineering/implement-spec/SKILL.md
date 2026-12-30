@@ -38,17 +38,18 @@ Plan lanes from the frontier and the ticket sizes (`P` ≈ 30k, `M` ≈ 60k, `G`
 
 4. Plan the lanes (above), then start one fresh **implementer subagent** per lane, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
-   - goes through its tickets in order. For **each** ticket it calls the Skill tool with `tdd` to build it, runs the new tests plus the related test files, commits, then records the ticket and runs the check as `implement` steps 7 and 8 describe. It does not run `code-review` or the context gate: the lane size is the budget;
+   - goes through its tickets in order. For **each** ticket it calls the Skill tool with `tdd` to build it, runs the new tests plus the test files of the modules it changed (if a shared template or helper changed, leave the wider check to the final run), commits, then records the ticket and runs the check as `implement` steps 7 and 8 describe. It does not run `code-review` or the context gate: the lane size is the budget;
+   - follows these test rules, which override `tdd` where they differ: seams recorded in the spec are already confirmed, so do not ask; extend an existing test before writing a new one; assert everything one behaviour produces in the same test; write no test for copy, CSS, markup, framework guarantees or the absence of something removed; before committing, delete tests that another test now covers;
    - waits for tests in the foreground, never with short-timeout `Monitor` calls used as a sleep;
-   - never runs the full suite and has no user to ask about it: `finish-spec` runs it once at the end;
+   - never runs the full suite and has no user to ask about it: `finish-spec` gets it once at the end;
    - merges the integration branch tip into its own branch before reporting done.
 
 5. Once an **implementer subagent** completes a lane, merge its work to the integration branch with a **merger subagent** (a Haiku model is enough). Merge **without squashing** (merge commit or fast-forward) so the commit hashes recorded in the tickets stay valid.
 
 6. If this changes the **frontier** of available tickets, plan and start more lanes. This allows for maximum concurrency.
 
-7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch, from the orchestrator and never inside an implementer's context. Fix all issues raised by the code review in a single fresh **implementer subagent**.
+7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch, from the orchestrator and never inside an implementer's context. Fix all issues raised by the code review in a single fresh **implementer subagent**. The fix subagent runs only the tests of what it changed, never the full suite. It adds a test only for a reproducible bug, preferably as a case in an existing test.
 
-8. Call the Skill tool with `finish-spec`. It runs the structural checks, the full suite once, the visual checks and opens the PR (or reports how the tracker closes the work). If the draft PR from step 3 exists, it rewrites that PR's body (keeping the closing references) instead of opening another. Then comment the code review's reports from step 7 on the PR. If a roadmap stage exists for this spec, `finish-spec` sets it to `done`.
+8. Call the Skill tool with `finish-spec`. It runs the structural checks, the full suite once (in CI when available), the visual checks and opens the PR (or reports how the tracker closes the work). If the draft PR from step 3 exists, it rewrites that PR's body (keeping the closing references) instead of opening another. Then comment the code review's reports from step 7 on the PR. If a roadmap stage exists for this spec, `finish-spec` sets it to `done`.
 
 9. Clean up all **implementer subagent** worktrees.

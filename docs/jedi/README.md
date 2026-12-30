@@ -55,8 +55,8 @@ ideia / feature  ---> /grill-with-docs ---> /to-spec ---> /to-tickets ---> imple
 4. **Tickets:** `/to-tickets` quebra em fatias verticais **pequenas**, cada uma com `**Entrega:** US-…, AC-…` e `**Tamanho:** P|M|G`. Não une fatias para ter menos tickets.
 5. **Implementar** (um dos dois):
    - `/implement <tickets…>`: um ou vários tickets pequenos, em sequência, na mesma janela de contexto. Para quando o contexto passa de 200k tokens (pedir `/compact` e chamar de novo).
-   - `/implement-spec`: spec inteiro. Agrupa tickets em **lanes** (cadeias sequenciais: no máximo 4 P, 3 M ou 2 G, um subagente por lane), poucas lanes, em paralelo só quando independentes, integração sem squash. Cada lane roda `tdd`, testes relacionados, commit e registro por ticket; sem `code-review` dentro da lane. Termina chamando `code-review` e depois `finish-spec`.
-6. **Fechar:** `/finish-spec` roda os scripts, a suíte completa **uma vez**, as checagens visuais em lote, escreve o PR com evidência real e abre o PR.
+   - `/implement-spec`: spec inteiro. Agrupa tickets em **lanes** (cadeias sequenciais: no máximo 4 P, 3 M ou 2 G, um subagente por lane), poucas lanes, em paralelo só quando independentes, integração sem squash. Cada lane roda `tdd`, os testes novos e os dos módulos alterados, commit e registro por ticket; sem `code-review` dentro da lane. Termina chamando `code-review` e depois `finish-spec`.
+6. **Fechar:** `/finish-spec` roda os scripts, obtém a suíte completa **uma vez** (no CI, quando o workflow do PR a roda; senão local), faz as checagens visuais em lote, escreve o PR com evidência real e abre o PR.
 
 ## 2. Convenções que as skills e os scripts esperam
 
@@ -96,7 +96,7 @@ ideia / feature  ---> /grill-with-docs ---> /to-spec ---> /to-tickets ---> imple
 3. Ajuste pequeno e óbvio: `/implement` direto sobre um ticket ou pedido, sem spec.
 4. Fatias sempre **verticais** (nunca "só back-end"). Pequenas, porque o `implement` junta várias numa janela.
 5. Autonomia: o líder decide e segue. Pergunta ao usuário só o que é decisão dele (ver `grilling`), nunca "posso continuar?".
-6. Testes enxutos: suíte inteira rodada **uma vez** no fim; durante o trabalho só os testes relacionados.
+6. Testes enxutos: suíte inteira **uma vez** no fim (no CI do PR, ou local se não houver); durante o trabalho só os testes novos e os dos módulos alterados. Estender um teste existente antes de criar outro.
 
 ## 5. Scripts
 

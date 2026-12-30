@@ -14,7 +14,7 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
    If the user points at a stage of `docs/roadmap.md` ("spec the next stage"), read that row and scope the spec to **that stage only**.
 
-2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
+2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the lowest public interface that can prove the behaviour: business rules at the domain module, wiring and permissions at the route. Cover each route once and rule variations below it. The project's testing doc wins.
 
 Check with the user that these seams match their expectations.
 
@@ -55,7 +55,7 @@ One row per verifiable behaviour, grouped under the story it serves (`AC-<story>
 | AC-1.1 | The account page shows the balance of every account | test |
 | AC-1.2 | The balance card is readable on a phone | visual: account page, 390px |
 
-Proof is one of: `test` (a behaviour test at the seam above), `cmd: <command>` (a command whose exit code settles it), or `visual: <screen/route>` (checked visually, never as a test, the way the project's `AGENTS.md` says: the captures of a PR workflow when the project has one, Browser Harness otherwise). The exact test id is recorded later, in the ticket. Choose `cmd:` when a cheap command settles the AC, and `test` when there is logic or risk to protect; the project's `AGENTS.md` holds the exact line.
+Proof is one of: `test` (a behaviour test at the seam above), `cmd: <command>` (a command whose exit code settles it), or `visual: <screen/route>` (checked visually, never as a test, the way the project's `AGENTS.md` says: the captures of a PR workflow when the project has one, Browser Harness otherwise). The exact test id is recorded later, in the ticket. Choose `cmd:` when a cheap command settles the AC, and `test` when there is logic or risk to protect; the project's `AGENTS.md` holds the exact line. A `test` proof does not mean a new test: one test may prove several criteria, and an existing test may be extended.
 
 ## Implementation Decisions
 

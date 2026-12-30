@@ -15,6 +15,8 @@ uv run pytest -n auto
 ```
 Smoke test: `tests/test_smoke.py` with one passing test.
 
+Parallelism does not lower the cost of each test. Keep per-test setup cheap: build expensive parts once per session and give each test a fresh database copy. When the suite slows down, check `uv run pytest --durations=20`.
+
 ## Fast checks (run with lint)
 `ruff` replaces linter, import sorter and formatter in one fast binary; `C901` is its cyclomatic-complexity rule.
 ```bash

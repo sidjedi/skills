@@ -1,4 +1,4 @@
-<!-- setup-jedi: core v1 -->
+<!-- setup-jedi: core v2 -->
 # <Projeto>
 <uma linha de escopo>. Vocabulário: <arquivo do glossário>; termos em pt-BR, código em inglês.
 
@@ -11,5 +11,5 @@ Prefira o simples (KISS): sem abstração para um uso só, funções pequenas e 
 ## Testes
 - Só no seam do spec; poucos por AC, cada um ligado a um AC.
 - Visual: valide no browser-harness (é um teste de confirmação, feito visualmente).
-- Suíte completa uma vez, no fim: `<comando com paralelismo>`.
+- Suíte completa uma vez, no CI do PR; sem CI, local no fim: `<comando com paralelismo>`.
 <!-- /setup-jedi -->
