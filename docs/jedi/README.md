@@ -51,12 +51,12 @@ ideia / feature  ---> /grill-with-docs ---> /to-spec ---> /to-tickets ---> imple
 
 1. **Projeto grande ou novo:** `/to-roadmap` (usa o grilling) grava `docs/roadmap.md`: etapas **verticais**, ordenadas, com status `todo/specced/done`. Projeto pequeno pula esta etapa.
 2. **Afinar a ideia:** `/grill-with-docs` (ou `/grill-me` fora de um repo). Para neblina grande demais para uma sessão, `/wayfinder` antes do spec.
-3. **Spec:** `/to-spec` (sem entrevista). Cada user story tem id `US-n`; a tabela **Acceptance Criteria** tem `AC-n.n` com uma coluna **Prova** (`test`, `cmd: <comando>` ou `visual: <tela>`).
+3. **Spec:** `/to-spec` (sem entrevista). Cada user story tem id `US-n`; a tabela **Acceptance Criteria** tem `AC-n.n` com uma coluna **Prova** (`test`, `cmd: <comando>` ou `visual: <tela>`). Os seams confirmados com o dono ficam em **Testing Decisions**, e quem implementa não pergunta de novo.
 4. **Tickets:** `/to-tickets` quebra em fatias verticais **pequenas**, cada uma com `**Entrega:** US-…, AC-…` e `**Tamanho:** P|M|G`. Não une fatias para ter menos tickets.
 5. **Implementar** (um dos dois):
    - `/implement <tickets…>`: um ou vários tickets pequenos, em sequência, na mesma janela de contexto. Para quando o contexto passa de 200k tokens (pedir `/compact` e chamar de novo).
-   - `/implement-spec`: spec inteiro. Agrupa tickets em **lanes** (cadeias sequenciais: no máximo 4 P, 3 M ou 2 G, um subagente por lane), poucas lanes, em paralelo só quando independentes, integração sem squash. Cada lane roda `tdd`, os testes novos e os dos módulos alterados, commit e registro por ticket; sem `code-review` dentro da lane. Termina chamando `code-review` e depois `finish-spec`.
-6. **Fechar:** `/finish-spec` roda os scripts, obtém a suíte completa **uma vez** (no CI, quando o workflow do PR a roda; senão local), faz as checagens visuais em lote, escreve o PR com evidência real e abre o PR.
+   - `/implement-spec`: spec inteiro. Agrupa tickets em **lanes** (cadeias sequenciais: no máximo 4 P, 3 M ou 2 G, um subagente por lane), poucas lanes, em paralelo só quando independentes, integração sem squash. Cada lane roda `tdd`, os testes novos e os dos módulos alterados, commit e registro por ticket; sem `code-review` dentro da lane. Não abre PR durante o trabalho (nem rascunho, salvo se o dono pedir), para o CI não rodar a suíte a cada push. Termina chamando `code-review` e depois `finish-spec`.
+6. **Fechar:** `/finish-spec` roda os scripts, obtém a suíte completa **uma vez** (no CI, quando o workflow do PR a roda; senão local), faz as checagens visuais em lote, escreve o PR com evidência real e abre o PR. Commit posterior que só toca `.scratch/` e `docs/` (sem arquivo lido por teste ou build) não pede novo resultado da suíte.
 
 ## 2. Convenções que as skills e os scripts esperam
 

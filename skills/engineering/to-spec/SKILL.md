@@ -77,6 +77,7 @@ Exception: if a prototype produced a snippet that encodes a decision more precis
 
 A list of testing decisions that were made. Include:
 
+- The seams the user confirmed, one per line: the public interface, whether it already exists, and the behaviour it proves. Implementers take these as agreed and do not ask again
 - A description of what makes a good test (only test external behavior, not implementation details)
 - Which modules will be tested
 - Prior art for the tests (i.e. similar types of tests in the codebase)
