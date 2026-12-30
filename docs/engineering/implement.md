@@ -34,7 +34,7 @@ Each ticket goes through these steps, in order:
 
 1. Read the ticket and its spec, if it has one, and work out the seams.
 2. Before changing behaviour, drive [tdd](https://aihero.dev/skills-tdd), which agrees the seams with you unless the spec already records them, one red-green slice at a time.
-3. Typecheck often, run single test files as it goes.
+3. Typecheck often, run single test files as it goes. It extends an existing test before writing a new one, and writes none for copy, CSS or markup.
 4. Run the new tests, plus the test files of the modules it changed.
 5. Run [code-review](https://aihero.dev/skills-code-review), then commit to the current branch.
 6. Mark the ticket done, with the commit and one proof per acceptance criterion.
