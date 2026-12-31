@@ -1,7 +1,6 @@
 ---
 name: finish-spec
-description: "Close a finished spec's branch: run the structural checks, the full suite once (in CI when the PR workflow runs it), the visual checks, then write the PR body with real evidence and open the PR. Does not review code."
-disable-model-invocation: false
+description: "Close a finished spec's branch: run the structural checks, the full suite once (in CI when the PR workflow runs it), the visual checks, then write the PR body with real evidence and open the PR. Does not review code. Use when implement or implement-spec hands off a finished spec, or the user asks to close its branch."
 ---
 
 Closes the branch of a spec whose tickets are implemented. `/implement-spec` calls it after `code-review` and its fixes; call it by hand after implementing tickets with `/implement` in layers.

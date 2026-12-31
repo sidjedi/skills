@@ -1,5 +1,3 @@
 interface:
   display_name: "Finish Spec"
   short_description: "Check, test once and open the PR"
-policy:
-  allow_implicit_invocation: false
