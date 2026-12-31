@@ -41,7 +41,7 @@ Prefer **fewer, fuller slices**. Every ticket costs a fixed overhead (re-reading
 
 Give each ticket a **size** from a rough guess of the context it will take to build: `P` (about 30k tokens), `M` (about 60k), `G` (about 110k). `M` and `G` are the normal sizes; a spec made only of `P` tickets was cut too fine. Sizes feed the lane planning in `/implement-spec`.
 
-Finish with an **integration ticket** (usually `M`) blocked by the others when any AC crosses layers or tickets (a status shown in one screen that is produced by another, an API code the UI depends on). It owns the cross-cutting ACs, runs the test files of the areas it connects (never the full suite; `finish-spec` owns that), and checks the pieces work together. Skip it when every AC is local to one ticket.
+Finish with an **integration ticket** (usually `M`) blocked by the others when any AC crosses layers or tickets (a status shown in one screen that is produced by another, an API code the UI depends on). It owns the cross-cutting ACs, runs the test files of the areas it connects (never the full suite, which `finish-spec` owns; when those files add up to a large share of the suite, only the ticket's new and edited tests), and checks the pieces work together. Skip it when every AC is local to one ticket.
 
 Give each ticket the stories and criteria it delivers (the `US-` and `AC-` ids from the spec). Every `AC-` in the spec must be delivered by one ticket (the owner); an AC that crosses tickets is owned by the integration ticket. If the spec has no ids, add them to the spec first (or tell the user to rerun `/to-spec`).
 

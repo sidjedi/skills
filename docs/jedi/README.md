@@ -96,7 +96,7 @@ ideia / feature  ---> /grill-with-docs ---> /to-spec ---> /to-tickets ---> imple
 3. Ajuste pequeno e óbvio: `/implement` direto sobre um ticket ou pedido, sem spec.
 4. Fatias sempre **verticais** (nunca "só back-end"). Pequenas, porque o `implement` junta várias numa janela.
 5. Autonomia: o líder decide e segue. Pergunta ao usuário só o que é decisão dele (ver `grilling`), nunca "posso continuar?".
-6. Testes enxutos: suíte inteira **uma vez** no fim (no CI do PR, ou local se não houver); durante o trabalho só os testes novos e os dos módulos alterados. Estender um teste existente antes de criar outro (regra escrita no `implement` e no `implement-spec`, vale mesmo sem o doc de testes do projeto).
+6. Testes enxutos: suíte inteira **uma vez** no fim (no CI do PR, ou local se não houver); durante o trabalho só os testes novos e os dos módulos alterados, com teto (mais de cerca de um quarto dos arquivos de teste, ou de poucos minutos: só os novos e editados). Estender um teste existente antes de criar outro (regra escrita no `implement` e no `implement-spec`, vale mesmo sem o doc de testes do projeto).
 
 ## 5. Scripts
 
