@@ -4,64 +4,59 @@
 
 Padrão definido pelo dono em 2026-12-31. Nenhuma skill foi alterada.
 
-## O padrão
+As skills ensinam o modelo de trabalho: o que garantir, quando, quem faz e como decidir se vale para o repositório. Linguagem, ferramenta e provedor são escolhidos por quem prepara o repositório, a partir do que ele encontra. Nomes citados são exemplos, não requisitos.
 
-- **No local:** só os testes do que mudou, nunca a suíte completa. O teto dessa rodada está em `rodada-local-no-ticket`.
-- **No PR:** a suíte completa e o lint, no GitHub Actions. Sem CI, a suíte roda uma vez, no fim, no local.
-- **PR só de documentação:** sem suíte e sem capturas (filtro de caminhos no workflow).
-- **Jobs conforme a quantidade:** um job a cada 1000 testes, arredondando para cima. Em Python basta um hook no `conftest.py` que lê a parte pela variável de ambiente, sem dependência nova.
-- **Depois do merge:** a suíte roda de novo na branch principal, e a falha abre uma issue (ou comenta na que já está aberta).
-- **Projeto com tela:** o workflow captura as telas e compara com a branch principal. A conferência está em `conferencia-visual`.
+## O que garantir
+
+| Regra | Quando se aplica |
+|---|---|
+| No local, só os testes do que mudou, nunca a suíte completa (o teto está em `rodada-local-no-ticket`) | sempre que houver CI |
+| No pedido de merge, a suíte completa, o lint e as checagens de estrutura, em ambiente limpo | o repositório está num serviço com CI. Sem CI, a suíte roda uma vez, no fim, no local |
+| Mudança que não afeta build nem teste não roda suíte nem capturas | sempre. Documento que o build ou um teste lê conta como código |
+| Suíte dividida em partes paralelas, uma a cada 1000 testes, arredondando para cima | o executor de testes permite dividir sem deixar teste de fora. A soma das partes é a suíte inteira |
+| A suíte roda de novo na branch principal depois do merge, e a falha vira issue (uma só enquanto estiver aberta) | há merge por pedido e CI |
+| As telas são capturadas no pedido de merge e comparadas com a branch principal | o projeto tem interface que o CI consegue subir com dados fixos |
+
+Nada disso bloqueia quem não se encaixa: a regra que não se aplica fica registrada no `AGENTS.md`, com o motivo.
+
+## Como decidir num repositório
+
+Ao preparar, o `setup-jedi` olha o que existe (linguagem, executor de testes, provedor de CI, se há interface) e mostra, na confirmação que ele já faz, cada regra como "aplica" ou "não aplica, porque". O dono pode trocar.
+
+## Quem faz o quê
+
+| Peça | Quem | Quando |
+|---|---|---|
+| Automação de testes no CI, escrita para a stack encontrada | `setup-jedi` | ao preparar o repositório |
+| Automação de capturas e comparação, se há interface | `setup-jedi` | ao preparar o repositório, ou quando a primeira tela surgir |
+| Dados fixos de demonstração e lista de telas | o primeiro ticket de tela; `to-tickets` inclui isso nele | na primeira tela |
+| Telas e estados novos na lista | `implement` e `implement-spec` | em cada ticket de tela |
+| Regras no `AGENTS.md` e no `testing.md` | `setup-jedi` | ao preparar o repositório |
+| Issues, rótulos e aprovação do dono | `setup-matt-pocock-skills` (já existe) | ao preparar o repositório |
+| Conferência visual pelo mesmo agente | `finish-spec` (ver `conferencia-visual`) | ao fechar a spec |
+
+## Critérios que a automação precisa cumprir
+
+- **Comparação das telas:** não usa IA e não bloqueia o merge. Os dois lados são capturados com a mesma receita e os mesmos dados. A lista do que mudou pode ser lida sem baixar as imagens, e a versão anterior do que mudou fica guardada.
+- **Divisão dos testes:** a quantidade é contada a cada execução, sem número fixo de partes para alguém lembrar de ajustar.
+- **Lint e checagens:** rodam uma vez, não uma por parte.
+- **Custo:** dizer ao dono quantos minutos de CI cada peça acrescenta, quando o provedor cobra por minuto.
 
 ## O que acontece hoje
 
-- Nenhuma skill cria workflows de CI. O `setup-jedi` só escreve no `AGENTS.md` que a suíte completa roda no CI do PR.
+- Nenhuma skill cria automação de CI. O `setup-jedi` só escreve no `AGENTS.md` que a suíte completa roda no CI.
+- O modelo de `AGENTS.md` manda conferir o visual com uma ferramenta específica (`browser-harness`), mesmo quando o CI captura as telas.
 - `implement`, na branch principal, pergunta se deve rodar a suíte completa antes do push.
-- `finish-spec`, passo 3: se nenhuma execução começar, roda a suíte no local. Num PR só de documentação, com o filtro acima, isso roda a suíte à toa.
+- `finish-spec`, passo 3: se nenhuma execução começar, roda a suíte no local, inclusive quando ela foi pulada de propósito por não haver o que testar.
 
 ## O que mudaria
 
-- `setup-jedi`: criar as peças abaixo a partir de modelos, por stack (começando por Python).
-- `finish-spec`, passo 3: PR só de documentação não espera nem roda suíte; dizer isso na Evidence.
-- `implement`: quando há CI, não oferecer a suíte completa no local.
+- `setup-jedi`: aplicar as tabelas acima. As notas por stack podem trazer exemplos, mas a regra fica na skill e nos templates, sem depender de stack.
+- Templates do `AGENTS.md` e do `testing.md`: as regras acima, e a conferência visual "pelo meio que o projeto tiver" (capturas do CI; sem elas, navegador na sessão).
+- `finish-spec`, passo 3: quando a mudança não afeta build nem teste, não esperar nem rodar suíte, e dizer isso na Evidence.
+- `implement`: com CI, não oferecer a suíte completa no local.
 - Páginas em `docs/` das skills alteradas: sincronizar.
-
-## Num repositório novo: quem cria o quê
-
-Sem este trecho, o repositório novo não nasce completo: nada cria workflows, e o `templates/agents-core.md` ainda manda conferir o visual pelo `browser-harness`.
-
-| Peça | Quem cria | Quando |
-|---|---|---|
-| Workflow de testes (PR e branch principal) e a divisão em jobs | `setup-jedi`, por modelo da stack | ao preparar o repositório |
-| Workflow de capturas, script de captura e script de comparação | `setup-jedi`, por modelo, só em projeto com tela | ao preparar o repositório |
-| Demo com relógio e dados fixos, e a lista de telas | o primeiro ticket de tela; `to-tickets` inclui isso nele | na primeira tela |
-| Telas e estados novos no demo e na lista | `implement` e `implement-spec` | em cada ticket de tela |
-| `AGENTS.md` e `docs/agents/testing.md` | `setup-jedi`, pelos templates atualizados | ao preparar o repositório |
-| Issues, rótulos e aprovação do dono | `setup-matt-pocock-skills`, tracker híbrido (já existe) | ao preparar o repositório |
-| Conferência visual pelo mesmo agente | `finish-spec`, com o PR em rascunho | ao fechar a spec |
-
-## O que os modelos precisam ter
-
-**Workflow de testes**
-- Roda no PR para a branch principal e no push nela, ignorando caminhos só de documentação.
-- Um job curto conta os testes e monta a matriz (um a cada 1000). Em Python, o hook no `conftest.py` lê `i/n` e fica com um teste a cada `n`. Em outras stacks, usar a divisão do próprio executor de testes.
-- Lint e camadas em um job só.
-- Falha no push da branch principal abre a issue com `needs-triage`, ou comenta na aberta (permissão de escrita em issues).
-
-**Workflow de capturas**
-- Roda só no PR e não bloqueia o merge.
-- Tira as capturas da branch principal e as do PR no mesmo job, com o roteiro do PR.
-- Compara pixel a pixel, sem IA, e publica a lista no artefato, no resumo e numa anotação da execução (que se lê pela API, sem baixar nada).
-- Guarda no artefato a versão anterior do que mudou.
-
-**Templates**
-- `agents-core.md`: no local, só os testes do que mudou; visual pelas capturas do PR, abrindo as dos ACs visuais e as da lista; tela nova entra no demo; sem conseguir abrir, PR em rascunho.
-- `testing.md` e `DESIGN.md`: trocar o `browser-harness` pelas capturas do PR quando há CI. Ele fica para projeto sem CI.
 
 ## O que continua manual
 
-- Criar o repositório no GitHub e dar acesso ao Claude (o `setup-jedi` não cria remoto).
-- Aprovar a issue e fazer o merge.
-- Escolher os dados do demo.
-- Começar o trabalho a partir da aprovação: nenhuma automação está nesta sugestão.
-- Instalar as skills em ambiente de nuvem, quando for usado.
+Criar o repositório no serviço remoto e dar acesso ao agente, aprovar a issue, fazer o merge, escolher os dados de demonstração, começar cada trabalho e instalar as skills em ambiente de nuvem.

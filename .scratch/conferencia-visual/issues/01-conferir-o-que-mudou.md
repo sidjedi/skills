@@ -7,7 +7,7 @@ Sugestão para o dono avaliar. Nenhuma skill foi alterada.
 ## O que acontece hoje
 
 - `finish-spec` abre só as capturas dos ACs visuais. Mudança numa tela que nenhum AC cita passa sem ninguém ver.
-- Nenhuma skill diz o que fazer quando a sessão não consegue abrir as imagens (download do artefato bloqueado, sem navegador).
+- Nenhuma skill diz o que fazer quando a sessão não consegue abrir as imagens (sem acesso aos arquivos do CI, sem navegador).
 - `implement` pede `- AC-x.y -> visual: <captura>` no registro do ticket antes de a captura existir (ela só existe com o PR aberto), e o `code-review`, que roda antes do `finish-spec`, procura essa captura.
 
 ## O que mudaria
@@ -25,5 +25,6 @@ O script e o workflow vivem no projeto, e o modelo deles vem do `setup-jedi` (ve
 
 ## Para quem montar a comparação
 
-- Capturar os dois lados com o mesmo roteiro e os mesmos ajustes, com relógio e dados fixos.
-- Desligar animações e a repintura parcial do Chromium (`--disable-partial-raster`): sem isso, trechos com foco de teclado podem sair diferentes a cada execução.
+- Capturar os dois lados com a mesma receita, com relógio e dados fixos.
+- Tirar o que faz a mesma tela sair diferente a cada execução: animações, cursor piscando, desenho parcial da tela pelo navegador (exemplo, no Chromium: `--disable-partial-raster`).
+- Antes de confiar na lista, rodar um pedido sem mudança de tela e conferir que ela sai vazia.
