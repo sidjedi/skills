@@ -56,7 +56,7 @@ ideia / feature  ---> /grill-with-docs ---> /to-spec ---> /to-tickets ---> imple
 5. **Implementar** (um dos dois):
    - `/implement <tickets…>`: um ou vários tickets pequenos, em sequência, na mesma janela de contexto. Para quando o contexto passa de 200k tokens (pedir `/compact` e chamar de novo).
    - `/implement-spec`: spec inteiro. Agrupa tickets em **lanes** (cadeias sequenciais: no máximo 4 P, 3 M ou 2 G, um subagente por lane), poucas lanes, em paralelo só quando independentes, integração sem squash. Cada lane roda `tdd`, os testes novos e os dos módulos alterados, commit e registro por ticket; sem `code-review` dentro da lane. Não abre PR durante o trabalho (nem rascunho, salvo se o dono pedir), para o CI não rodar a suíte a cada push. Termina chamando `code-review` e depois `finish-spec`.
-6. **Fechar:** `/finish-spec` roda os scripts, obtém a suíte completa **uma vez** (no CI, quando o workflow do PR a roda; senão local), faz as checagens visuais em lote, escreve o PR com evidência real e abre o PR. Commit posterior que só toca `.scratch/` e `docs/` (sem arquivo lido por teste ou build) não pede novo resultado da suíte.
+6. **Fechar:** `/finish-spec` roda os scripts, obtém a suíte completa **uma vez** (no CI, quando o workflow do PR a roda; senão local), faz as checagens visuais em lote (os ACs visuais e, quando o workflow publica a lista, toda tela que mudou em relação à base), escreve o PR com evidência real e abre o PR. Sem conseguir abrir imagens, o PR fica em rascunho como visual não validado. Commit posterior que só toca `.scratch/` e `docs/` (sem arquivo lido por teste ou build) não pede novo resultado da suíte.
 
 ## 2. Convenções que as skills e os scripts esperam
 
@@ -65,7 +65,7 @@ ideia / feature  ---> /grill-with-docs ---> /to-spec ---> /to-tickets ---> imple
 - Tracker só GitHub: o fluxo do Matt funciona (spec e tickets como issues), mas `check_spec.py` e `check_tickets.py` não têm arquivo para ler; as skills pulam as duas checagens e avisam, e o registro do ticket vira comentário na issue. Por isso o `setup-jedi` recomenda o híbrido ou o local.
 - Ticket: linhas `**Blocked by:**`, `**Entrega:**`, `**Tamanho:**`, `**Status:**` e um checkbox por AC (`- [ ] AC-1.1 …`).
 - Ao concluir um ticket: `Status: done`, checkboxes marcados e, em `## Registro`/`## Comments`, o commit e **uma linha de prova por AC**:
-  `- AC-1.1 -> tests/test_x.py::test_name` ou `- AC-1.2 -> visual: <captura>`.
+  `- AC-1.1 -> tests/test_x.py::test_name` ou `- AC-1.2 -> visual: <captura>`. Captura que só existe com o PR aberto: `- AC-1.2 -> visual: pendente (finish-spec)`.
 - Critério **visual** nunca vira teste: é verificado visualmente, como o `AGENTS.md` do projeto manda (as capturas de um workflow do PR, quando o projeto tem; senão a skill `browser-harness`), e a captura é a evidência.
 - Quem manda no comportamento do projeto é o **`AGENTS.md` do projeto** (comando da suíte, limites de teste, regra visual, simplicidade). As skills ficam genéricas.
 

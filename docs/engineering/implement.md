@@ -37,7 +37,7 @@ Each ticket goes through these steps, in order:
 3. Typecheck often, run single test files as it goes. It extends an existing test before writing a new one, and writes none for copy, CSS or markup.
 4. Run the new tests, plus the test files of the modules it changed.
 5. Run [code-review](https://aihero.dev/skills-code-review), then commit to the current branch.
-6. Mark the ticket done, with the commit and one proof per acceptance criterion.
+6. Mark the ticket done, with the commit and one proof per acceptance criterion. A visual proof that only exists once the pull request is open is written as pending, and `finish-spec` fills it in.
 
 It does not run the full test suite on its own. When the work is done it says which tests it ran and asks what to do next. On a feature branch with every ticket done, that means offering `finish-spec`, which gets the full suite once and opens the PR.
 

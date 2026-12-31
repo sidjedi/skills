@@ -32,6 +32,8 @@ The Spec axis needs a spec to exist and be findable. It looks in this order:
 
 Step 1 depends on the tracker doc, which [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) writes. Without it the axis still works if you hand it a path. With no spec at all, the skill skips the Spec sub-agent and the report says "no spec available" rather than inventing requirements.
 
+When the spec numbers its acceptance criteria, the Spec block also marks each one PASS, FAIL or PENDING. PENDING is for a visual criterion whose capture cannot exist until the pull request is open, so it is not counted as a failure.
+
 ## The two axes
 
 | | Standards | Spec |

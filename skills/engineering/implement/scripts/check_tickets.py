@@ -12,7 +12,9 @@ For every ticket whose Status starts with `done`:
   - an unticked checkbox on a `done` ticket is only a warning (the Registro must say why).
 
 `--stale-visual` prints the visual ACs that need a fresh look: a later commit touched the
-same files as the ticket's own commit. Visual ACs not listed can reuse the Registro evidence.
+same files as the ticket's own commit, or the proof is still pending (`visual: pendente` or
+`visual: pending`, for a capture that only exists once the PR is open). Visual ACs not listed
+can reuse the Registro evidence.
 
 Exit 0 = ok, 1 = a gap. Tickets without `**Entrega:**` (legacy) only get the commit check.
 """
@@ -24,6 +26,7 @@ from pathlib import Path
 HEX = re.compile(r"\b(?=[0-9a-f]*\d)[0-9a-f]{7,40}\b")
 AC_ID = re.compile(r"AC-\d+\.\d+")
 PROOF = re.compile(r"(AC-\d+\.\d+)\s*(?:->|→)\s*(.+)")
+PENDING = re.compile(r"[\s`]*visual:\s*(pendente|pending)\b", re.I)
 
 
 def git(repo, *a):
@@ -103,12 +106,15 @@ def main(argv):
                 elif name.strip(" `") not in tf.read_text(encoding="utf-8", errors="ignore"):
                     errors.append(f"{f.name}: {ac} cites {name}, not found in {path}")
 
-        if "--stale-visual" in flags and commits:
-            _, files = git(repo, "show", "--name-only", "--format=", commits[0])
-            files = [x for x in files.splitlines() if x]
-            _, later = git(repo, "log", f"{commits[0]}..HEAD", "--format=%h", "--", *files) if files else (0, "")
-            if later:
-                stale += [f"{f.name}: {ac}" for ac in acs if ac in visual]
+        if "--stale-visual" in flags:
+            pending = [ac for ac in acs if PENDING.match(proofs.get(ac, ""))]
+            stale += [f"{f.name}: {ac} (pending capture)" for ac in pending]
+            if commits:
+                _, files = git(repo, "show", "--name-only", "--format=", commits[0])
+                files = [x for x in files.splitlines() if x]
+                _, later = git(repo, "log", f"{commits[0]}..HEAD", "--format=%h", "--", *files) if files else (0, "")
+                if later:
+                    stale += [f"{f.name}: {ac}" for ac in acs if ac in visual and ac not in pending]
 
     if "--stale-visual" in flags:
         print("visual ACs to re-check:" if stale else "visual ACs to re-check: none")
