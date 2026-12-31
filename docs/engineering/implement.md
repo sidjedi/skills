@@ -39,7 +39,7 @@ Each ticket goes through these steps, in order:
 5. Run [code-review](https://aihero.dev/skills-code-review), then commit to the current branch.
 6. Mark the ticket done, with the commit and one proof per acceptance criterion. A visual proof that only exists once the pull request is open is written as pending, and `finish-spec` fills it in.
 
-It does not run the full test suite on its own. When the work is done it says which tests it ran and asks what to do next. On a feature branch with every ticket done, that means offering `finish-spec`, which gets the full suite once and opens the PR.
+It does not run the full test suite on its own. When the work is done it says which tests it ran and asks what to do next. On a feature branch with every ticket done, that means offering `finish-spec`, which gets the full suite once and opens the PR. On the default branch, it does not offer a local run when CI will run the suite on the push.
 
 The tickets [to-tickets](https://aihero.dev/skills-to-tickets) produces are small tracer-bullet vertical slices, so several fit in one [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) and share what was already read. Before each ticket a gate checks how full the window is. When it is too full, the run stops, tells you which tickets remain, and asks you to [compact](https://www.aihero.dev/ai-coding-dictionary/compaction) and call it again.
 

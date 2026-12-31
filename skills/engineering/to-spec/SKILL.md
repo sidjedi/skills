@@ -69,7 +69,7 @@ One row per verifiable behaviour, grouped under the story it serves (`AC-<story>
 | AC-1.1 | The account page shows the balance of every account | test |
 | AC-1.2 | The balance card is readable on a phone | visual: account page, 390px |
 
-Proof is one of: `test` (a behaviour test at the seam above), `cmd: <command>` (a command whose exit code settles it), or `visual: <screen/route>` (checked visually, never as a test, the way the project's `AGENTS.md` says: the captures of a PR workflow when the project has one, Browser Harness otherwise). The exact test id is recorded later, in the ticket. Choose `cmd:` when a cheap command settles the AC, and `test` when there is logic or risk to protect; the project's `AGENTS.md` holds the exact line. A `test` proof does not mean a new test: one test may prove several criteria, and an existing test may be extended.
+Proof is one of: `test` (a behaviour test at the seam above), `cmd: <command>` (a command whose exit code settles it), or `visual: <screen/route>` (checked visually, never as a test, the way the project's `AGENTS.md` says: the captures of a PR workflow when the project has one, a browser in the session otherwise). The exact test id is recorded later, in the ticket. Choose `cmd:` when a cheap command settles the AC, and `test` when there is logic or risk to protect; the project's `AGENTS.md` holds the exact line. A `test` proof does not mean a new test: one test may prove several criteria, and an existing test may be extended.
 
 ## Implementation Decisions
 

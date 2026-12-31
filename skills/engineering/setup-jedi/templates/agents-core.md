@@ -11,6 +11,8 @@ Prefira o simples (KISS): sem abstração para um uso só, funções pequenas e 
 ## Testes
 - Só no seam do spec; poucos por AC, cada um ligado a um AC.
 - No ticket, só os testes do que mudou; se forem boa parte da suíte, só os novos e editados. Módulos que quase toda a suíte atravessa: `<preencher ao descobrir>`.
-- Visual: valide no browser-harness (é um teste de confirmação, feito visualmente).
 - Suíte completa uma vez, no CI do PR; sem CI, local no fim: `<comando com paralelismo>`.
+- Mudança que não afeta build nem teste não pede suíte nem captura.
+- Visual: confira pelo meio que o projeto tiver, nunca por teste: `<capturas do CI e onde sai a lista do que mudou | navegador na sessão>`.
+- Não se aplica aqui: `<regra e motivo; apague a linha se todas se aplicam>`.
 <!-- /setup-jedi -->

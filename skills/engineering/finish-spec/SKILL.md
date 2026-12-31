@@ -20,16 +20,18 @@ The issue tracker should have been provided to you. If not, tell the user to run
 
    Fix **mechanical** gaps yourself (a missing proof line, a status left as `ready-for-agent`) and commit the fix. A gap that needs code or a decision is not yours to fix: go to step 6 and report it.
 
-3. **Full suite, once.** If a PR workflow runs the full suite, do not run it locally: push the branch, open the PR as a draft (or reuse the existing one), and use the result of the run on the last commit. If there is no such workflow, or no run starts for that commit, run the project's full test command locally in the background (parallel mode; see `AGENTS.md`). Do not wait idly: do step 4 meanwhile.
+3. **Full suite, once.** An **inert** change touches nothing the build or a test reads (for example `.scratch/` records, or docs that nothing loads). If the whole branch is inert (`git diff --name-only <fixed point>..HEAD`), there is nothing to test: do not run or wait for the suite, say so in the Evidence and go on to step 4.
 
-   The result also covers later **record-only commits**: those that change nothing but files under `.scratch/` and `docs/` that no test or build reads. Confirm with `git diff --name-only <tested commit>..HEAD`. Any other later commit needs a new result.
+   Otherwise, if a PR workflow runs the full suite, do not run it locally: push the branch, open the PR as a draft (or reuse the existing one), and use the result of the run on the last commit. If there is no such workflow, or no run starts for that commit, or the run skipped the suite although the branch is not inert, run the project's full test command locally in the background (parallel mode; see `AGENTS.md`). Do not wait idly: do step 4 meanwhile.
+
+   The result also covers later **record-only commits**: those that are inert. Confirm with `git diff --name-only <tested commit>..HEAD`. Any other later commit needs a new result.
 
 4. **Visual checks, in one batch,** the way the project's `AGENTS.md` says. Check the visual ACs that step 2 listed (`visual: <screen>` in the spec), one capture per AC; visual ACs not listed reuse the evidence already in their ticket's record. If a check fails, say which AC and what you saw; do not edit code.
    - **Captures from a PR workflow** (the project's `AGENTS.md` names it): they exist only once the PR is open, so this check moves to step 7. Here, only make sure the screens and states of the visual ACs show up in the demo the workflow captures.
-   - **No PR workflow:** call the Skill tool with `browser-harness` and check them in a single browser session.
+   - **No PR workflow:** check them in a single browser session, by the means the session has (for example, call the Skill tool with `browser-harness`).
    - **You cannot open images** (no access to the run's files, no browser in the session): the visual ACs stay unproven. Open the PR as a draft (or keep it one), write "Visual not validated" in its Evidence, in the PR's language, and list what is missing. A list of changed screens is not a check: it says that a screen differs, not that it is right.
 
-   If the `## Agent skills` block lists a quality doc (`docs/agents/quality.md`), run the checks it names too. Their output goes into the PR Evidence; warnings do not stop the PR.
+   If the `## Agent skills` block lists a quality doc (`docs/agents/quality.md`), run the checks it names too; those the PR workflow already runs are read from its run, not run again. Their output goes into the PR Evidence; warnings do not stop the PR.
 
 5. **Result of the suite.** Read the result when the run (CI or local) finishes. Green is the only pass. Red or flaky: report the failing tests, do not "fix" tests to pass.
 

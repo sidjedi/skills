@@ -37,6 +37,8 @@ Break the work into **tracer bullet** tickets.
 
 Prefer **fewer, fuller slices**. Every ticket costs a fixed overhead (re-reading spec and code, a record, a check), so many tiny tickets burn tokens without adding safety. Aim for roughly **3 to 6 tickets per spec**, each one a real vertical behaviour a user could notice. Merge slices that touch the same files or the same flow, and fold trivial prefactors into the first slice that needs them. Trust the implementer to build a larger slice in one go; split only when a slice would clearly not fit one context window or has independent parts that can run in parallel.
 
+**The first screen brings its demo.** When the project's screens are captured by CI and there is no fixed demo data or list of screens yet, the first ticket that builds a screen includes both. If `AGENTS.md` records that captures do not apply only because there was no screen yet, tell the user to rerun `/setup-jedi` to add them.
+
 **More than 6 tickets means the spec is too big.** One spec is closed by one pull request, and this one would be hard to review. Before publishing, propose splitting it into parts that each work alone, can go to production and depend only on earlier parts. If the user agrees, narrow the spec to the first part, record the others as stages in `docs/roadmap.md` and cut tickets for the first only. If the user declines, go on. The batches of a wide refactor (below) do not count.
 
 Give each ticket a **size** from a rough guess of the context it will take to build: `P` (about 30k tokens), `M` (about 60k), `G` (about 110k). `M` and `G` are the normal sizes; a spec made only of `P` tickets was cut too fine. Sizes feed the lane planning in `/implement-spec`.
