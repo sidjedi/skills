@@ -6,7 +6,7 @@ It does not review code. [code-review](https://aihero.dev/skills-code-review) ha
 
 ## When to reach for it
 
-Type `/finish-spec`, or the agent reaches for it: [implement-spec](https://github.com/sidjedi/skills/blob/jedi/skills/engineering/implement-spec/SKILL.md) calls it at the end of a run, and [implement](https://aihero.dev/skills-implement) offers it once every ticket is done.
+Type `/finish-spec`, or the agent reaches for it: [implement-spec](https://aihero.dev/skills-implement-spec) calls it at the end of a run, and [implement](https://aihero.dev/skills-implement) offers it once every ticket is done.
 
 ## Prerequisites
 

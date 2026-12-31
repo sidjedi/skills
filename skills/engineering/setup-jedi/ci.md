@@ -8,7 +8,7 @@ What a prepared repo guarantees about tests, CI and screens: what, when it appli
 |---|---|
 | **Local is narrow.** While building, only the tests of what changed run on the developer's machine, never the full suite (`implement` sets the ceiling). | CI runs the full suite. With no CI, the full suite runs once, at the end, locally. |
 | **The merge request is proven clean.** The full suite, the lint and the repo's structure checks (for example a layer-order check) run in a clean environment. | The repo is on a host with CI. |
-| **Inert changes cost nothing.** A change that affects neither the build nor a test runs no suite and takes no captures. A document that the build or a test reads counts as code. | There is CI. |
+| **Inert changes cost nothing.** A change that affects neither the build nor a test runs no suite and takes no captures. A document that the build or a test reads counts as code. | Always. |
 | **The suite is split.** It runs in parallel parts, one per 1,000 tests, rounded up, never fewer than one. | The runner can split the suite without leaving a test out. |
 | **The default branch is checked again.** The suite runs after each merge, and a failure opens an issue, a single one while it stays open. | Work lands through merge requests, there is CI and the host has issues. |
 | **Screens are compared.** They are captured on the merge request and compared with the default branch. | The project has screens that CI can boot with fixed data. A command line or an API is proven by tests instead. |
