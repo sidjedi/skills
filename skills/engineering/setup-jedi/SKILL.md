@@ -22,7 +22,7 @@ Nothing is overwritten. What exists stays; what differs from the template is sho
    - CI automation for the guarantees that apply, as `ci.md` describes it, written for the CI host and runner found. It first runs on the host after the user pushes: say what you verified locally and what only that run will show.
    - `AGENTS.md` from `templates/agents-core.md` plus the stack's `Camadas` block. Keep a block a tool already wrote (for example the one `create-next-app` adds). If `CLAUDE.md` has content, show it and move it into `AGENTS.md`, then leave `CLAUDE.md` as a symlink to `AGENTS.md`, or a one-line `@AGENTS.md` if the symlink fails.
    - Glossary: keep the existing file and its name. If none, create `GLOSSARY.md` from `templates/glossary-seed.md`, seeded with the brief. Offer the rename only when asked.
-   - Fit both templates to the repo: keep only the lines and table rows that apply, and record each guarantee that does not apply, with the reason, in `AGENTS.md`.
+   - Fit both templates to the repo: keep only the lines and table rows that apply, add a row for a layer the testing table does not name (for example a command line or a public API), and record each guarantee that does not apply, with the reason, in `AGENTS.md`.
    - `docs/agents/testing.md` from `templates/testing.md`, and `docs/agents/quality.md` (slow checks and how to run them) only when the user accepted slow checks.
    - `.gitignore` and `.env.example` per stack.
 
@@ -31,7 +31,8 @@ Nothing is overwritten. What exists stays; what differs from the template is sho
 5. **Machine.** Check, and for each gap ask once before acting:
    - **Statusline:** `~/.claude/settings.json` has a `statusLine` that writes `~/.claude/state/context-latest.json` (the `implement` gate reads it). If missing, back up the file as `<name>.bak-antes-setup-jedi` and add `templates/statusline-context-snippet.txt` to the user's statusline, keeping what is there. With no statusline, use the user's choice.
    - **A browser in the session,** only when the repo has or will have screens: for example Browser Harness, installed and responding (if not, follow its `install.md`).
-   - **Other tools** (`uv`, `pnpm`, `node`, `git`, `gh`, `rtk`): offer only the ones this project's stack uses and the machine lacks.
+   - **Python 3:** the check scripts that ship with the Jedi skills run on it, whatever the project's language.
+   - **Other tools** (for example `uv`, `pnpm`, `node`, `git`, `gh`, `rtk`): offer only the ones this project's stack uses and the machine lacks.
 
    Hooks are left alone unless a skill requires one or the user accepts an optional tool in step 6.
 
