@@ -26,7 +26,7 @@ You invoke this by typing `/implement-spec`, and the agent won't reach for it on
 Everything lands on one branch. Each implementer:
 
 1. confirms its worktree is based on the integration branch before it starts,
-2. builds its ticket with [tdd](https://aihero.dev/skills-tdd), red-green one slice at a time,
+2. builds its ticket with [tdd](https://aihero.dev/skills-tdd), red-green one slice at a time, running only the tests of what it changed (only the new and edited ones when that comes close to the whole suite),
 3. merges the integration branch tip into its own branch before reporting done, so landing it is a fast-forward.
 
 The tracker decides whether a pull request exists at all. If your tracker closes work through PRs, the PR opens only at the end, when the skill calls `finish-spec`, so a workflow that runs the full suite on PRs runs it once and not on every push. The code review's reports are then commented on the PR. You can ask for an early draft PR, at the cost of a possible suite run per push. Otherwise the run stops on the integration branch with every ticket resolved the way your tracker closes work, which works fully offline against a local markdown tracker.

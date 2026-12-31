@@ -30,6 +30,8 @@ This is the rule people break most often. One team ran a 26-ticket stack sliced 
 
 Two things happen before anything is published. `to-tickets` looks for prefactoring (the principle "make the change easy, then make the easy change") and orders that work first. Then it presents the breakdown as a numbered list and quizzes you on it: is the granularity right, are the blocking edges real, should anything merge or split. Nothing reaches the tracker until you approve, and that quiz is the place to push back.
 
+One spec ends in one pull request. If the cut goes past about 6 tickets, `to-tickets` stops before publishing and proposes splitting the spec, keeping the first part and recording the rest as stages in `docs/roadmap.md`. A wide refactor's batches are not counted. In a project whose screens CI captures, the first ticket that builds a screen also carries the demo data and the list of screens.
+
 ## Blocking edges
 
 The edges are the point of the artifact. They work in two ways, depending on the tracker:

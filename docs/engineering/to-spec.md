@@ -27,6 +27,10 @@ The spec exists because context windows end. You settled many things while [gril
 
 So the spec does not validate or decide anything. It records what you decided, in your project's own vocabulary, so a fresh session can pick up the work without you explaining it again. If the spec states something you never said, that is a defect.
 
+## One spec per shippable slice
+
+A spec is closed by one pull request, so its size is the size of that review. Before writing, `to-spec` looks for parts of the request that could ship on their own: each one works by itself, can go to production and depends only on the parts before it. When there is more than one, it proposes one spec per slice, records the order in `docs/roadmap.md` and writes the first. You can say no and keep one spec.
+
 ## Seams before prose
 
 Before it writes anything, `to-spec` sketches the **seams** where the feature will be tested, and checks them with you. It prefers existing seams to new ones, and picks the lowest public interface that can prove the behaviour: business rules at the domain module, wiring and permissions at the route. Each route is covered once, and the variations of a rule are tested below it. If the project has a testing doc, that doc wins.
@@ -66,6 +70,7 @@ A tracker issue may not return a very large spec in full, and there is no local 
 
 - It starts writing instead of asking you a new round of questions.
 - It shows you the seams before it writes, and proposes as few as it can.
+- A request holding several independent deliveries comes back as a proposed order of specs, not as one very long document.
 - It uses your project's nouns, not generic product-management boilerplate.
 - You remember making every decision in it. It invented nothing to fill a section.
 - The out-of-scope section lists real things. The things you refused are usually the most useful lines on the page.
