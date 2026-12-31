@@ -21,7 +21,7 @@ Sugestão para o dono avaliar. Nenhuma skill foi alterada.
 - `code-review`: AC visual com prova pendente sai como PENDENTE, não como FAIL.
 - Páginas em `docs/` das skills alteradas: sincronizar.
 
-A comparação em si fica no projeto (script e workflow), descrita no `AGENTS.md` dele. As skills só passam a ler a lista quando ela existir.
+O script e o workflow vivem no projeto, e o modelo deles vem do `setup-jedi` (ver `padrao-de-testes-e-ci`). As outras skills só leem a lista.
 
 ## Para quem montar a comparação
 
