@@ -14,15 +14,29 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
    If the user points at a stage of `docs/roadmap.md` ("spec the next stage"), read that row and scope the spec to **that stage only**.
 
-2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the lowest public interface that can prove the behaviour: business rules at the domain module, wiring and permissions at the route. Cover each route once and rule variations below it. The project's testing doc wins.
+2. **Size the spec.** One spec is closed by one pull request, so look for slices in the request that could ship on their own (see Slices below). If there is more than one, propose one spec per slice, in order. If the user agrees, record each slice as a stage in `docs/roadmap.md` and write the spec of the **first one only**. Ask this together with the seams of step 3, in one message.
+
+   In an existing roadmap, add the rows where they belong and keep the statuses; a stage that holds more than one slice is split into rows. With no roadmap, create one holding a table with the columns `# | Stage | The user can now… | Blocked by | Status | Spec`, every row `todo`.
+
+3. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the lowest public interface that can prove the behaviour: business rules at the domain module, wiring and permissions at the route. Cover each route once and rule variations below it. The project's testing doc wins.
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage - unless the tracker doc reserves that label for the owner's approval: then leave it to the owner and say so.
+4. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage - unless the tracker doc reserves that label for the owner's approval: then leave it to the owner and say so.
 
-4. Run `python <skill-dir>/scripts/check_spec.py <feature-dir> --spec-only` (the folder holding `spec.md`). It fails if an acceptance criterion has no Proof. Fix the spec and rerun until it exits 0. If the script is wrong for this spec, you may go on, but say why in `Further Notes`. If the tracker keeps the spec only as an issue (no `spec.md` file, as on a GitHub-only tracker), the script has nothing to read: skip this step and say so.
+5. Run `python <skill-dir>/scripts/check_spec.py <feature-dir> --spec-only` (the folder holding `spec.md`). It fails if an acceptance criterion has no Proof. Fix the spec and rerun until it exits 0. If the script is wrong for this spec, you may go on, but say why in `Further Notes`. If the tracker keeps the spec only as an issue (no `spec.md` file, as on a GitHub-only tracker), the script has nothing to read: skip this step and say so.
 
-5. If the spec came from a roadmap stage, set that row to `specced` and fill its `Spec` column.
+6. If the spec came from a roadmap stage (or step 2 just recorded one), set that row to `specced` and fill its `Spec` column.
+
+## Slices
+
+A slice is worth a spec of its own when it:
+
+1. **Works alone:** someone can use or see something, through every layer the project has (data, logic and whatever the user touches: a screen, a command, an API).
+2. **Can go to production:** once merged, nothing is left half wired (unfinished work ships switched off), a data migration works alongside what is already running, and the suite passes.
+3. **Depends only on what came before:** each slice names the ones it needs, and none waits for a later one in order to work.
+
+A spec is probably still too big when it would take more than about 6 tickets, or a diff above about 1,000 lines. A small diff is what makes a pull request reviewable, a fault easy to trace and a change easy to revert.
 
 <spec-template>
 
