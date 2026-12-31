@@ -1,8 +1,8 @@
 # 01: Sugestão: padrão de testes e CI para todo repositório
 
-**Status:** needs-triage
+**Status:** done
 
-Padrão definido pelo dono em 2026-12-31. Nenhuma skill foi alterada.
+Padrão definido pelo dono em 2026-12-31 e aplicado: ver o Registro no fim.
 
 As skills ensinam o modelo de trabalho: o que garantir, quando, quem faz e como decidir se vale para o repositório. Linguagem, ferramenta e provedor são escolhidos por quem prepara o repositório, a partir do que ele encontra. Nomes citados são exemplos, não requisitos.
 
@@ -60,3 +60,11 @@ Ao preparar, o `setup-jedi` olha o que existe (linguagem, executor de testes, pr
 ## O que continua manual
 
 Criar o repositório no serviço remoto e dar acesso ao agente, aprovar a issue, fazer o merge, escolher os dados de demonstração, começar cada trabalho e instalar as skills em ambiente de nuvem.
+
+## Registro
+
+Commits: d4b5fc0, 40aa002, 4378e86.
+
+- Aplicado: `setup-jedi/ci.md`, passos do `setup-jedi`, modelos de `AGENTS.md` e `testing.md`, `finish-spec`, `implement`, `implement-spec`, `to-tickets` e páginas.
+- Ajuste: o padrão vale também para stack sem notas próprias; o `setup-jedi` confere o Python 3 usado pelos scripts das skills.
+- Fora: exemplos de CI nas notas por stack (opcionais); o `DESIGN.md` pede rodar cada comando antes de escrevê-lo, e nenhum foi rodado num provedor.

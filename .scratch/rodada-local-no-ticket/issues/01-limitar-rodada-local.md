@@ -1,8 +1,8 @@
 # 01: Sugestão: limitar a rodada de testes dentro do ticket
 
-**Status:** needs-triage
+**Status:** done
 
-Sugestão para o dono avaliar. Nenhuma skill foi alterada.
+Sugestão aplicada: ver o Registro no fim.
 
 ## O que acontece hoje
 
@@ -30,3 +30,11 @@ Sugestão para o dono avaliar. Nenhuma skill foi alterada.
 
 - Quais módulos quase todos os testes atravessam é informação do projeto: fica no `AGENTS.md` dele.
 - O contexto estourar no meio de um ticket grande é outro problema (o portão de contexto só atua entre tickets) e tem a ver com o tamanho do corte, assunto da sugestão de specs menores.
+
+## Registro
+
+Commit: 00031a7.
+
+- Aplicado: teto, modo paralelo, espera em primeiro plano e rodada depois da revisão no `implement` e no `implement-spec`; páginas.
+- Ajuste: o ticket de integração do `to-tickets` segue o mesmo teto; o modelo de `AGENTS.md` guarda os módulos que quase toda a suíte atravessa.
+- Fora: `tdd` e `code-review` sem regra nova, como a sugestão propõe. Estouro de contexto dentro de um ticket grande segue em aberto.

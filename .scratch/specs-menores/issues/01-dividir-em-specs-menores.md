@@ -1,8 +1,8 @@
 # 01: Sugestão: dividir trabalho grande em specs menores
 
-**Status:** needs-triage
+**Status:** done
 
-Sugestão para o dono avaliar. Nenhuma skill foi alterada.
+Sugestão aplicada: ver o Registro no fim.
 
 ## O que acontece hoje
 
@@ -49,3 +49,11 @@ O esperado: cada PR pequeno o bastante para revisar, sem repetir a suíte a cada
 2. **Pode ir para produção:** quando a `main` é publicada, nada fica meio ligado (o que está incompleto nasce desligado), a migração convive com o que está no ar e a suíte passa.
 3. **Depende só do que veio antes:** cada fatia diz de quais depende e nenhuma espera uma posterior para funcionar.
 4. **Sinal de que está grande:** mais de 6 tickets, ou diff esperado acima de umas 1.000 linhas.
+
+## Registro
+
+Commit: c1f3d8a (opção A).
+
+- Aplicado: divisão proposta no `to-spec`, teto de 6 tickets no `to-tickets`, critério de fatia, páginas do `to-spec`, `to-tickets` e `ask-matt`.
+- Ajuste: a refatoração ampla (expandir e contrair) não conta no teto; a tela do critério 1 vale como "o que o usuário toca", para projeto sem interface.
+- Fora: os links de referência não foram para a skill, que ensina o conceito; continuam aqui.
